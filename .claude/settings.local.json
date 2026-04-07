@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m venv .venv)",
+      "Bash(source .venv/bin/activate)",
+      "Bash(pip install:*)",
+      "Bash(python -c \"from app.main import app; print\\(''FastAPI app loads OK''\\)\")",
+      "Bash(kill %1)",
+      "Bash(pkill -f \"uvicorn app.main\")",
+      "Bash(brew list:*)",
+      "Read(//opt/homebrew/bin/**)",
+      "Read(//usr/local/bin/**)",
+      "Bash(python -c \":*)",
+      "Bash(source \"/Users/chiranjibsaha/Documents/ExpenseTracker/.venv/bin/activate\")",
+      "Bash(npm install:*)",
+      "Bash(python -c \"from app.main import app; print\\(''App loads OK''\\)\")",
+      "Read(//usr/local/**)",
+      "Bash(/dev/null -name node -type f)",
+      "Bash(docker --version)",
+      "Bash(docker compose:*)",
+      "Bash(export PATH=\"$PATH:/opt/homebrew/bin:/usr/local/bin:/opt/homebrew/opt/node/bin\")",
+      "Read(//opt/**)",
+      "Bash(ls /nix)",
+      "Read(//System/Volumes/Data/home/**)",
+      "Bash(ls /root)",
+      "Read(//usr/**)",
+      "Bash(lsof -ti:8000)",
+      "Bash(xargs kill:*)",
+      "Bash(lsof -ti:3000)",
+      "Bash(lsof -ti:3001)",
+      "Bash(/Applications/Docker.app/Contents/Resources/bin/docker --version)",
+      "Bash(export PATH=\"/Applications/Docker.app/Contents/Resources/bin:$PATH\")",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(curl -s -I http://localhost:3000)",
+      "Bash(curl -s http://localhost:3000/upload)"
+    ]
+  }
+}

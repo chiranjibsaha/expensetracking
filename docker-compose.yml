@@ -1,0 +1,39 @@
+services:
+  liteparse:
+    build: ./liteparse-service
+    restart: unless-stopped
+    # Not exposed externally — only accessible to backend on internal network
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file: ./backend/.env
+    environment:
+      - DATABASE_URL=sqlite:///data/expenses.db
+      - UPLOAD_DIR=data/receipts
+      - LITEPARSE_URL=http://liteparse:3001
+      - CORS_ORIGINS=http://localhost:3000,http://frontend:3000
+      - CLAUDE_BRIDGE_URL=http://host.docker.internal:5001
+    volumes:
+      - expense-data:/app/data
+    depends_on:
+      - liteparse
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - NEXT_PUBLIC_API_URL=http://backend:8000
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  expense-data:
+    driver: local
